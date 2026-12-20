@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /staff.html
+Sitemap: https://rashondras02.github.io/RSL7-Dashboard/sitemap.xml
