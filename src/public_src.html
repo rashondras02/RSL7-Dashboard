@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Regional Soils Laboratory VII · Public results</title>
+<meta name="description" content="Soil test results and summaries from the Regional Soils Laboratory, Department of Agriculture RFO VII.">
+<link rel="icon" href="__LOGO__">
+<style>
+:root{--bg:#f4f7f2;--card:#fff;--ink:#153b25;--mute:#5a6f60;--line:#dde7da;--acc:#006631;--acc2:#104728;--accbg:#e4f1e6;--gold:#ffae00;--bar:#2f8a52;--bartr:#e3ece1;
+--ok:#1f7a3f;--okbg:#e2f3e7;--warn:#9a5b00;--warnbg:#fdf0d8;--pend:#5c6670;--pendbg:#eceff1}
+@media (prefers-color-scheme:dark){:root{--bg:#101813;--card:#18221c;--ink:#e4ede6;--mute:#9fb2a5;--line:#2a3a30;--acc:#6cc28f;--acc2:#0d3a21;--accbg:#1f3528;--bar:#5fb784;--bartr:#243329;
+--ok:#7fd39c;--okbg:#1d3426;--warn:#f0b65c;--warnbg:#3a2c14;--pend:#b3bec6;--pendbg:#262d32}}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--acc)}
+.top{background:linear-gradient(120deg,#104728,#14763b 65%,#547b14);color:#fff;border-bottom:4px solid var(--gold)}
+.top .in{max-width:1120px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{width:54px;height:54px;border-radius:50%;background:#fff;flex:none}
+.top .org{flex:1;min-width:220px}
+.top small{display:block;letter-spacing:1.2px;text-transform:uppercase;font-size:11px;font-weight:700;opacity:.85}
+.top h1{margin:0;font-size:22px;letter-spacing:-.3px}
+.top .staff{color:#fff;border:1px solid #ffffff80;border-radius:8px;padding:7px 12px;font-size:13px;text-decoration:none;white-space:nowrap}
+.top .staff:hover{background:#ffffff1f}
+main{max-width:1120px;margin:0 auto;padding:22px 20px 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+h2{font-size:17px;margin:0 0 4px}
+.sub{margin:0 0 14px;color:var(--mute);font-size:13.5px}
+section{margin-top:22px}
+.look form{display:flex;gap:10px;flex-wrap:wrap}
+.look input{flex:1;min-width:240px;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.look input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffbb48;outline-offset:1px}
+button{font:inherit;cursor:pointer}
+.pri{background:var(--acc);color:#fff;border:none;border-radius:9px;padding:11px 18px;font-weight:600}
+@media (prefers-color-scheme:dark){.pri{color:#0d1a12}}
+.pri:disabled{opacity:.6;cursor:default}
+.msg{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.msg.err{color:#b3261e}
+@media (prefers-color-scheme:dark){.msg.err{color:#ff8a80}}
+.res{display:grid;gap:12px;margin-top:14px}
+.samp{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.samp header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.samp h3{margin:0;font-size:16px}
+.samp .meta{color:var(--mute);font-size:13px;margin:4px 0 10px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px}
+.chip.done{color:var(--ok);background:var(--okbg)}.chip.part{color:var(--warn);background:var(--warnbg)}.chip.pend{color:var(--pend);background:var(--pendbg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.val{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.val span{display:block;font-size:12px;color:var(--mute)}
+.val b{font-size:18px;font-variant-numeric:tabular-nums}
+.val i{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters label{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile span{font-size:13px;color:var(--mute)}
+.tile b{display:block;font-size:28px;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile i{font-style:normal;font-size:12.5px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:12px;margin-top:12px}
+.bars{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:10px;align-items:center;font-size:13.5px;position:relative}
+.bars .tr{height:14px;background:var(--bartr);border-radius:4px;overflow:hidden}
+.bars .fl{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.bars b{font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.bars li:hover .fl{filter:brightness(1.12)}
+.bars .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11.5px;color:var(--mute)}
+.cols u{display:block;width:100%;max-width:34px;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px;text-decoration:none}
+.cols div:hover u{filter:brightness(1.12)}
+.cols em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums;font-size:11.5px}
+.empty{color:var(--mute);font-size:13.5px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--acc);font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
+.dl a:hover{border-color:var(--acc)}
+.dl small{color:var(--mute)}
+footer{max-width:1120px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:12.5px}
+.status{font-size:12.5px;color:var(--mute)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+@media (max-width:460px){.grid2{grid-template-columns:1fr}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="__LOGO__" alt="Department of Agriculture">
+  <div class="org"><small>Department of Agriculture · RFO VII</small><h1>Regional Soils Laboratory</h1></div>
+  <a class="staff" href="__STAFF_URL__">Staff sign in</a>
+</div></header>
+
+<main>
+  <section class="card look" style="margin-top:0" aria-labelledby="lookH">
+    <h2 id="lookH">Find your soil test result</h2>
+    <p class="sub">Enter the laboratory number on your receipt (for example SCC 900001), or the farmer's or owner's full name.</p>
+    <form id="lookF" autocomplete="off">
+      <label class="sr" for="q">Laboratory number or full name</label>
+      <input id="q" name="q" placeholder="Laboratory No. or full name" maxlength="80" spellcheck="false">
+      <button class="pri" id="go" type="submit">Search</button>
+    </form>
+    <p class="msg" id="lookMsg" role="status"></p>
+    <div class="res" id="res"></div>
+  </section>
+
+  <section aria-labelledby="ovH">
+    <h2 id="ovH">Laboratory overview</h2>
+    <p class="sub">Summary of samples received this year. Individual names are never listed here.</p>
+    <div class="filters">
+      <label>Province <select id="fProv"><option value="">All provinces</option></select></label>
+      <label>Month <select id="fMon"><option value="">All months</option></select></label>
+      <span class="status" id="srcStatus"><span class="spin" aria-hidden="true"></span>Loading results…</span>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="grid2">
+      <div class="card"><h2>Soil pH</h2><p class="sub">Acidic is below 5.5, moderate 5.5 to 7.3, alkaline above 7.3.</p><ul class="bars" id="phBars"></ul></div>
+      <div class="card"><h2>Sample status</h2><p class="sub">Complete means pH, OM, P and K are all done.</p><ul class="bars" id="stBars"></ul></div>
+      <div class="card"><h2>Samples by month received</h2><div class="cols" id="monCols" role="img"></div></div>
+      <div class="card"><h2>Top municipalities</h2><p class="sub">By number of samples.</p><ul class="bars" id="munBars"></ul></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>Average nutrient levels</h2>
+      <div class="vals" id="avgVals" style="margin-top:10px"></div>
+      <details><summary>Show as a table</summary><table id="sumTable"></table></details>
+    </div>
+  </section>
+
+  <section id="dlSec" hidden aria-labelledby="dlH">
+    <h2 id="dlH">Downloads</h2>
+    <p class="sub">Files published by the laboratory.</p>
+    <ul class="dl" id="dlList"></ul>
+  </section>
+</main>
+<footer>
+  <p id="updated"></p>
+  <p>Results shown here are for information. For an official certificate of analysis, contact the Regional Soils Laboratory, DA RFO VII.</p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* ---------- settings the laboratory can change ---------- */
+var SHEET_ID="1OSMteWdqyad50FBR5KP4jYFf14jr_PgTejMfitvXLig";
+var MONTH_GIDS=[146161873,585478150,1926892761,660762826,705326582,783411749,1942497962,875359494,1128585337,1465962851,2021826089,1233130751];
+/* Files the public may download. Add one line per file, for example:
+   {label:"Soil fertility map 2026 (PDF)", url:"https://…/map.pdf", note:"2.4 MB"} */
+var DOWNLOADS=[];
+var REFRESH_MINUTES=10;
+
+var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var PHN={a:"Acidic (below 5.5)",o:"Moderate (5.5 to 7.3)",b:"Alkaline (above 7.3)"};
+var ST={done:"Complete",part:"Partial",pend:"Pending"};
+var CACHE="rsl7.public.v1";
+var rows=[],loadedAt=null;
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function nn(v){if(typeof v==="number")return isFinite(v)?v:null;var t=String(v==null?"":v).trim().replace(/,/g,"");return /^-?\d*\.?\d+$/.test(t)?parseFloat(t):null}
+function phc(v){return v<5.5?"a":v>7.3?"b":"o"}
+function fmt(v,d){return v===null||v===undefined?"–":Number(v).toFixed(d)}
+
+/* ---------- CSV ---------- */
+function csv(text){
+  var out=[],row=[],f="",q=false,i=0,c;text=text.replace(/^\uFEFF/,"");
+  for(;i<text.length;i++){c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===","){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(f);out.push(row);row=[];f=""}
+    else f+=c}
+  if(f||row.length){row.push(f);out.push(row)}
+  return out}
+
+/* ---------- read one monthly tab (same column rules as the staff dashboard) ---------- */
+function rx(t){return new RegExp("^"+t+"(\\s*\\(.*\\))?$")}
+var PAR=[{k:"ph",re:rx("ph")},{k:"om",re:rx("om")},{k:"p",re:rx("p")},{k:"k",re:rx("k")}];
+function dateOf(v){var s=String(v||"").trim();if(!s)return null;
+  var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return new Date(+m[1],m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(m){var y=+m[3];if(y<100)y+=2000;return new Date(y,m[1]-1,+m[2])}
+  var t=Date.parse(s);return isFinite(t)?new Date(t):null}
+function parseTab(a,mi){
+  var hr=-1,i,out=[];
+  for(i=0;i<Math.min(a.length,25);i++){if(a[i].some(function(c){return /^lab(oratory)?\.?\s*(no|code|number)/i.test(String(c).trim())})){hr=i;break}}
+  if(hr<0)return null;
+  var col={},ex={},rem={};
+  a[hr].forEach(function(c,j){var h=String(c).trim().toLowerCase();
+    function set(k,t){if(t&&col[k]===undefined)col[k]=j}
+    set("code",/^lab(oratory)?\.?\s*(no|code|number)/.test(h));set("status",h==="status");
+    set("date",/date/.test(h)&&!/analy|releas|result|report|complet|test/.test(h));
+    set("mun",/^(municipality|city\s*\/\s*municipality|city|town)\b/.test(h));set("prov",/^province/.test(h));
+    set("brgy",/^barangay/.test(h));set("owner",/^owner/.test(h));set("farmer",/farmer/.test(h));set("rel",/^date\s*released/.test(h));
+    var rm=/^(.*?)\s*remarks?$/.exec(h);
+    PAR.forEach(function(p){if(rm){if(p.re.test(rm[1])&&rem[p.k]===undefined)rem[p.k]=j}else if(p.re.test(h)&&ex[p.k]===undefined)ex[p.k]=j})});
+  function g(x,k){return col[k]===undefined||x[col[k]]==null?"":String(x[col[k]]).trim()}
+  for(var r=hr+1;r<a.length;r++){var x=a[r],code=g(x,"code");
+    if(!code||!/\d/.test(code)||/total/i.test(code))continue;
+    var o={code:code,m:mi,prov:g(x,"prov"),mun:g(x,"mun"),brgy:g(x,"brgy"),owner:g(x,"owner"),farmer:g(x,"farmer"),date:dateOf(g(x,"date")),rel:dateOf(g(x,"rel")),v:{},r:{}};
+    PAR.forEach(function(p){o.v[p.k]=ex[p.k]===undefined?null:nn(x[ex[p.k]]);var rr=rem[p.k]===undefined?"":String(x[rem[p.k]]||"").trim();o.r[p.k]=/^(empty|n\/?a|-+)$/i.test(rr)?"":rr});
+    var n4=PAR.filter(function(p){return o.v[p.k]!==null}).length;
+    if(!(o.owner||o.farmer||o.mun||o.brgy||o.prov||o.date||n4))continue;
+    o.st=n4===4?"done":n4?"part":"pend";out.push(o)}
+  return out}
+
+/* ---------- load from the shared Google Sheet ---------- */
+async function loadAll(){
+  var results=new Array(12),idx=0;
+  async function worker(){while(idx<12){var i=idx++;
+    var url="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/export?format=csv&gid="+MONTH_GIDS[i];
+    var res=await fetch(url,{credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"});
+    if(!res.ok)throw Error(MN[i]+" could not be read ("+res.status+")");
+    var text=await res.text();if(/^\s*</.test(text))throw Error("The results sheet is not shared for viewing.");
+    results[i]=parseTab(csv(text),i)||[]}}
+  await Promise.all([worker(),worker(),worker()]);
+  return [].concat.apply([],results)}
+function save(){try{localStorage.setItem(CACHE,JSON.stringify({t:loadedAt,rows:rows}))}catch(e){}}
+function restore(){try{var c=JSON.parse(localStorage.getItem(CACHE)||"null");if(c&&c.rows){c.rows.forEach(function(r){r.date=r.date?new Date(r.date):null;r.rel=r.rel?new Date(r.rel):null});rows=c.rows;loadedAt=c.t;return true}}catch(e){}return false}
+function stamp(t){return t?new Date(t).toLocaleString("en-PH",{timeZone:"Asia/Manila",month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"})+" PHT":""}
+
+async function refresh(){
+  try{var r=await loadAll();rows=r;loadedAt=Date.now();save();
+    $("srcStatus").textContent="Updated "+stamp(loadedAt);}
+  catch(e){
+    if(!rows.length&&!restore()){$("srcStatus").textContent="Results are unavailable right now. Please try again later.";return}
+    $("srcStatus").textContent="Showing saved results from "+stamp(loadedAt)+". Live update failed.";}
+  $("updated").textContent=loadedAt?"Data last updated "+stamp(loadedAt)+".":"";
+  fillFilters();render()}
+
+/* ---------- overview ---------- */
+function fillFilters(){
+  var p=$("fProv").value,provs=[];rows.forEach(function(r){if(r.prov&&provs.indexOf(r.prov)<0)provs.push(r.prov)});provs.sort();
+  $("fProv").replaceChildren(new Option("All provinces",""));provs.forEach(function(v){$("fProv").append(new Option(v,v))});
+  if(provs.indexOf(p)>-1)$("fProv").value=p;
+  if($("fMon").options.length<2)MN.forEach(function(m,i){$("fMon").append(new Option(m,String(i)))});
+}
+function scoped(){var p=$("fProv").value,m=$("fMon").value;return rows.filter(function(r){return(!p||r.prov===p)&&(m===""||r.m===+m)})}
+function bars(ul,items,total){ul.replaceChildren();
+  var max=Math.max.apply(null,items.map(function(x){return x[1]}).concat([1]));
+  if(!items.length){ul.append(el("li","empty","No samples in this selection"));return}
+  items.forEach(function(x){var li=el("li"),tr=el("div","tr"),fl=el("div","fl");
+    fl.style.width=(x[1]/max*100)+"%";tr.append(fl);
+    var pct=total?Math.round(x[1]/total*100):0;li.title=x[0]+": "+x[1]+" samples"+(total?" ("+pct+"%)":"");
+    li.append(el("span","nm",x[0]),tr,el("b",null,x[1].toLocaleString()));ul.append(li)})}
+function mean(rs,k){var a=0,c=0;rs.forEach(function(r){var v=r.v[k];if(v!==null){a+=v;c++}});return c?{v:a/c,n:c}:{v:null,n:0}}
+function render(){
+  var rs=scoped(),n=rs.length,c={done:0,part:0,pend:0},ph={a:0,o:0,b:0},mu={},mo=new Array(12).fill(0),rel=0;
+  rs.forEach(function(r){c[r.st]++;if(r.v.ph!==null)ph[phc(r.v.ph)]++;var k=r.mun||"Unspecified";mu[k]=(mu[k]||0)+1;mo[r.m]++;if(r.rel)rel++});
+  var phAvg=mean(rs,"ph");
+  var tiles=[["Samples received",n.toLocaleString(),$("fMon").value===""?"this year":MN[+$("fMon").value]],
+    ["Results complete",c.done.toLocaleString(),n?Math.round(c.done/n*100)+"% of samples":""],
+    ["Released to clients",rel.toLocaleString(),"with a release date"],
+    ["Average soil pH",fmt(phAvg.v,1),phAvg.v===null?"No results yet":PHN[phc(phAvg.v)]]];
+  $("tiles").replaceChildren.apply($("tiles"),tiles.map(function(t){var d=el("div","tile");d.append(el("span",null,t[0]),el("b",null,t[1]),el("i",null,t[2]));return d}));
+  var nph=ph.a+ph.o+ph.b;
+  bars($("phBars"),nph?[["Acidic",ph.a],["Moderate",ph.o],["Alkaline",ph.b]]:[],nph);
+  bars($("stBars"),n?[[ST.done,c.done],[ST.part,c.part],[ST.pend,c.pend]]:[],n);
+  bars($("munBars"),Object.keys(mu).sort(function(a,b){return mu[b]-mu[a]}).slice(0,6).map(function(k){return[k,mu[k]]}),n);
+  var mc=$("monCols"),mx=Math.max.apply(null,mo.concat([1]));mc.replaceChildren();
+  mc.setAttribute("aria-label","Samples by month: "+MN.map(function(m,i){return m+" "+mo[i]}).join(", "));
+  mo.forEach(function(v,i){var d=el("div"),u=el("u");u.style.height=(v/mx*100)+"%";d.title=MN[i]+": "+v+" samples";d.append(el("em",null,v?String(v):""),u,el("span",null,MN[i].slice(0,3)));mc.append(d)});
+  var K=[["pH","ph",1,""],["Organic matter (OM)","om",2,"%"],["Phosphorus (P)","p",1,"mg/kg"],["Potassium (K)","k",0,"mg/kg"]];
+  var av=$("avgVals"),tb=$("sumTable");av.replaceChildren();tb.replaceChildren();
+  var hr=el("tr");["Measure","Average","Unit","Samples tested"].forEach(function(h){hr.append(el("th",null,h))});tb.append(hr);
+  K.forEach(function(k){var m=mean(rs,k[1]),d=el("div","val");d.append(el("span",null,k[0]),el("b",null,fmt(m.v,k[2])),el("i",null,(k[3]?k[3]+" · ":"")+m.n+" tested"));av.append(d);
+    var tr=el("tr");tr.append(el("td",null,k[0]),el("td","n",fmt(m.v,k[2])),el("td",null,k[3]||"–"),el("td","n",String(m.n)));tb.append(tr)});
+}
+$("fProv").addEventListener("change",render);$("fMon").addEventListener("change",render);
+
+/* ---------- lookup ---------- */
+function codeKey(s){return String(s).toUpperCase().replace(/^SCC[\s-]*0*/,"").replace(/[\s-]/g,"")}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9ñ ]+/g," ").replace(/\s+/g," ").trim()}
+function nameHit(name,q){var n=norm(name);if(!n)return false;if(n===q)return true;var nt=n.split(" "),qt=q.split(" ");
+  return qt.length>=2&&qt.every(function(t){return t.length>=2&&nt.indexOf(t)>-1})}
+function mask(s){return String(s||"").split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0)+"•••"}).join(" ")}
+function dstr(d){return d?d.toLocaleDateString("en-PH",{year:"numeric",month:"long",day:"numeric"}):"–"}
+var last=0;
+$("lookF").addEventListener("submit",function(e){e.preventDefault();
+  var raw=$("q").value.trim(),msg=$("lookMsg"),res=$("res");res.replaceChildren();msg.className="msg";
+  if(!raw){msg.textContent="Enter a laboratory number or a full name.";return}
+  if(!rows.length){msg.textContent="Results are still loading. Please try again in a moment.";return}
+  var now=Date.now();if(now-last<1500){msg.textContent="Please wait a moment before searching again.";return}last=now;
+  var byCode=/^[a-z]{0,4}[\s-]*\d/i.test(raw),hits;
+  if(byCode){var k=codeKey(raw);hits=rows.filter(function(r){return codeKey(r.code)===k})}
+  else{var q=norm(raw);if(q.split(" ").length<2){msg.className="msg err";msg.textContent="Please enter the full name (first and last name).";return}
+    hits=rows.filter(function(r){return nameHit(r.farmer,q)||nameHit(r.owner,q)})}
+  if(!hits.length){msg.textContent=byCode?"No sample found with that laboratory number. Check the number on your receipt.":"No samples found under that name. Try the laboratory number on your receipt.";return}
+  if(hits.length>20){msg.textContent="Many samples match that name. Please search with the laboratory number instead.";return}
+  msg.textContent=hits.length+" sample"+(hits.length>1?"s":"")+" found.";
+  hits.forEach(function(r){var c=el("article","samp"),h=el("header");
+    h.append(el("h3",null,r.code),el("span","chip "+r.st,ST[r.st]));c.append(h);
+    var who=r.farmer||r.owner,place=[r.brgy,r.mun,r.prov].filter(Boolean).join(", ");
+    c.append(el("p","meta",[who?(byCode?mask(who):who):"",place,"Received "+dstr(r.date),r.rel?"Released "+dstr(r.rel):""].filter(Boolean).join(" · ")));
+    var v=el("div","vals");
+    [["pH","ph",1,""],["Organic matter","om",2,"%"],["Phosphorus (P)","p",1,"mg/kg"],["Potassium (K)","k",0,"mg/kg"]].forEach(function(k){
+      var x=r.v[k[1]],d=el("div","val"),note=r.r[k[1]]||(k[1]==="ph"&&x!==null?PHN[phc(x)]:"");
+      d.append(el("span",null,k[0]),el("b",null,x===null?"Pending":fmt(x,k[2])+(k[3]?" "+k[3]:"")),el("i",null,note));v.append(d)});
+    c.append(v);res.append(c)});
+});
+
+/* ---------- downloads ---------- */
+if(DOWNLOADS.length){$("dlSec").hidden=false;DOWNLOADS.forEach(function(d){if(!/^https:\/\//.test(d.url))return;var li=el("li"),a=el("a");a.href=d.url;a.target="_blank";a.rel="noopener";a.append(el("span",null,d.label),el("small",null,d.note||"Download"));li.append(a);$("dlList").append(li)})}
+
+if(restore()){fillFilters();render();$("srcStatus").textContent="Showing saved results from "+stamp(loadedAt)+" · updating…"}
+refresh();setInterval(function(){if(!document.hidden&&navigator.onLine)refresh()},REFRESH_MINUTES*60000);
+})();
+</script>
+</body>
+</html>
