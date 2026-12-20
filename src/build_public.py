@@ -65,8 +65,6 @@ B="https://rashondras02.github.io/RSL7-Dashboard/"
 tags=('<meta name="description" content="Look up your soil test result by laboratory number or name, and see soil pH, nutrient and fertility map summaries from the Regional Soils Laboratory, DA RFO VII.">'
  '<link rel="canonical" href="'+B+'"><meta name="robots" content="index,follow">'
  '<meta property="og:title" content="Regional Soils Laboratory VII · Soil test results"><meta property="og:url" content="'+B+'"><meta property="og:type" content="website">')
-i=h.find("</head>");h=h[:i]+tags+h[i:]
-rep("<title>", "<title>", 1)
-h = re.sub(r"<title>[^<]*</title>", "<title>Regional Soils Laboratory VII · Soil test results</title>", h, count=1)
+h = re.sub(r"<title>[^<]*</title>", lambda m:"<title>Regional Soils Laboratory VII · Soil test results</title>"+tags, h, count=1)
 open(out, "w", encoding="utf-8").write(h)
 print("ok", len(h))
