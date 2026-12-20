@@ -1,6 +1,7 @@
 # Regional Soils Laboratory VII dashboard
 
-- `index.html`: public results page. No login. Farmers and the public can search by laboratory number or full name and see summary charts. Reads the shared Google Sheet.
+- `index.html`: public dashboard. Same interface as the staff Dashboard, read-only: no Report Studio, no export, names hidden. Built from the staff file with `python3 src/build_public.py <decoded staff app> index.html`.
+- `simple.html`: the earlier lightweight lookup page.
 - `staff.html`: staff and admin dashboard with Report Studio. Sign-in through Supabase (admin and user roles).
 - `src/public_src.html`: editable source of the public page (logo and staff link are filled in when building `index.html`).
 
