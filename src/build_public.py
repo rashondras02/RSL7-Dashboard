@@ -23,6 +23,8 @@ for a, b in (('<script src="xlsx.full.min.js?', '<script src="assets/xlsx.full.m
              ("a.href='Classification.zip?", "a.href='assets/Classification.zip?"),
              ("a.href='Cebu-Bohol-Barangays.zip?", "a.href='assets/Cebu-Bohol-Barangays.zip?")):
     rep(a, b)
+# phone layout (assets/mobile.css, linked by src/mobile.py)
+h = h.replace('href="mobile.css?', 'href="assets/mobile.css?')
 if "parent.labIdentity))throw" in h:
     raise SystemExit("guard still present")
 

@@ -15,7 +15,9 @@ bundle. The script writes:
   assets/Cebu-Bohol-Barangays.zip   download behind the boundaries button
 
 and points staff.html at assets/app.html. Every URL carries ?v=<content hash>
-so browsers pick up new versions. Run src/build_public.py afterwards.
+so browsers pick up new versions. assets/mobile.css (phone layout) is not
+generated: it is kept as is and linked by src/mobile.py at the end.
+Run src/build_public.py afterwards.
 """
 import base64, hashlib, os, re, sys
 
@@ -121,3 +123,8 @@ else:
         raise SystemExit("staff.html: enter()/openLab not found")
 open(sp, "w", encoding="utf-8", newline="").write(s)
 print("%-28s %10d bytes" % ("staff.html", os.path.getsize(sp)))
+
+# ---- 6. phone layout: link assets/mobile.css and refresh the ?v= hashes ---
+if os.path.exists(os.path.join(A, "mobile.css")):
+    import runpy
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mobile.py"), run_name="mobile")["link"](root)
