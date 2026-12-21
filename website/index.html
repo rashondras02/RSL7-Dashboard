@@ -448,6 +448,23 @@ main>section .eyebrow{color:var(--accent)}
 #svcSearch{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#00643e;font-weight:700;font-size:.92rem}
 html.svcOpen{overflow:hidden}
 @media(max-width:640px){#svcDetail{padding:0}#svcDetail .svcBox{border-radius:0;min-height:100%;padding:16px}}
+</style><style id="lively">
+main h2.ic{display:flex;align-items:center;gap:16px}
+main h2.ic .bd{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .25s}
+main h2.ic .bd .lucide{width:28px;height:28px;stroke-width:2}
+main section:hover h2.ic .bd{transform:rotate(-8deg) scale(1.05)}
+main h3.ic{display:flex;align-items:center;gap:10px}
+main h3.ic .sb{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 15%,white);color:var(--accent)}
+main h3.ic .sb .lucide{width:18px;height:18px}
+#gallery h3.ic .sb,#resources h3.ic .sb{background:rgba(255,255,255,.15)}
+.svcCard,#photoGrid button,#lessons button,#reports article,.official a,#faq details,.sPics button{transition:transform .2s ease,box-shadow .2s ease}
+.svcCard:hover,#photoGrid button:hover,#lessons button:hover,#reports article:hover,.sPics button:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(20,50,30,.14)}
+.official a:hover{transform:translateX(4px)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.svcCard:hover,#photoGrid button:hover,#lessons button:hover,#reports article:hover,.sPics button:hover,.official a:hover,main section:hover h2.ic .bd{transform:none}}
+@media(max-width:640px){main h2.ic{gap:12px}main h2.ic .bd{width:46px;height:46px}main h2.ic .bd .lucide{width:22px;height:22px}}
+@media print{.rv{opacity:1;transform:none}}
 </style></head>
 <body>
 <a class="skip" href="#services">Skip to laboratory services</a>
@@ -1197,6 +1214,18 @@ sStep(0)
  d.addEventListener('click',e=>{if(e.target===d)svcClose()})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden&&!$('dialog').open)svcClose()})
  localize($('#services'));draw()
+})()
+</script><script>
+(function(){
+ const h2={services:'flask-conical',client:'clipboard-list',learn:'book-open',visit:'map-pin',programs:'sprout',equipment:'microscope',gallery:'camera',resources:'landmark'}
+ for(const [id,n] of Object.entries(h2)){const h=document.querySelector('#'+id+' h2');if(h&&!h.querySelector('.bd')){h.classList.add('ic');h.insertAdjacentHTML('afterbegin','<span class="bd" aria-hidden="true"><i data-lucide="'+n+'"></i></span>')}}
+ const h3=[['#sampling .sHead h3','shovel'],['#client .forms h3','file-text'],['#learn > .wrap > h3','circle-help'],['#programs .reports h3','tractor']]
+ for(const [sel,n] of h3){const h=document.querySelector(sel);if(h&&!h.querySelector('.sb')){h.classList.add('ic');h.insertAdjacentHTML('afterbegin','<span class="sb" aria-hidden="true"><i data-lucide="'+n+'"></i></span>')}}
+ draw()
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0.06,rootMargin:'0px 0px -40px 0px'})
+  document.querySelectorAll('main > section:not(#overview):not(#about)').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<innerHeight)return;s.classList.add('rv');io.observe(s)})
+ }
 })()
 </script></body><!--
 Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
