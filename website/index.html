@@ -465,6 +465,21 @@ main h3.ic .sb .lucide{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.svcCard:hover,#photoGrid button:hover,#lessons button:hover,#reports article:hover,.sPics button:hover,.official a:hover,main section:hover h2.ic .bd{transform:none}}
 @media(max-width:640px){main h2.ic{gap:12px}main h2.ic .bd{width:46px;height:46px}main h2.ic .bd .lucide{width:22px;height:22px}}
 @media print{.rv{opacity:1;transform:none}}
+</style><style id="fertcss">
+dialog.wide{width:min(980px,96vw)}
+.frSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 8px}
+.frSteps div{background:#f1f8ee;border-radius:14px;padding:14px 10px;text-align:center;font-weight:700;color:#1d3a1d;font-size:.9rem;line-height:1.3}
+.frSteps .lucide{display:block;margin:0 auto 8px;width:40px;height:40px;padding:9px;border-radius:50%;background:#00643e;color:#fff}
+.frSteps small{display:block;font-weight:600;color:#c98500;font-size:.75rem;margin-bottom:4px}
+.frShots{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory}
+.frShots figure{margin:0;flex:0 0 160px;scroll-snap-align:start}
+dialog .frShots img,dialog img.frPoster{height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}
+.frShots img{width:160px;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.15);display:block}
+.frShots figcaption{font-size:.8rem;color:#455;margin-top:8px;line-height:1.35}
+.frPoster{width:100%;border-radius:14px;margin:10px 0}
+.frNote{font-size:.85rem;color:#566;background:#fff7e3;border-left:4px solid #ffab24;padding:10px 12px;border-radius:8px;margin-top:10px}
+.frBtn{margin-top:12px}
+@media(max-width:640px){.frSteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body>
 <a class="skip" href="#services">Skip to laboratory services</a>
@@ -945,7 +960,7 @@ function equip(step){
 const stories=[['Mobile Soil Laboratory','A mobile laboratory brings soil testing closer to farming communities.',30],['Soil Health Card','The card gives farmers a record of soil test results to guide fertilizer decisions.',31],['FertRight App and FertMap System','The program also introduced digital tools for fertilizer recommendations and soil fertility mapping.',24]]
 function story(n){
  $('#news').innerHTML=stories.map(([title,description],i)=>'<div class="story"><button aria-expanded="'+(n===i)+'" onclick="story('+(n===i?-1:i)+')">'+title+icon(n===i?'minus':'plus')+'</button>'+(n===i?'<p>'+description+'</p>':'')+'</div>').join('')
- if(n>=0){$('.program img').src=photosEmbedded[stories[n][2]];$('.program img').alt=['Mobile Soil Laboratory','Program launch','Field sampling'][n]}
+ if(n>=0){$('.program img').src=photosEmbedded[stories[n][2]];$('.program img').alt=['Mobile Soil Laboratory','Program launch',T('FertRight app poster','Poster sa FertRight app')][n]}
  draw()
 }
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
@@ -1227,6 +1242,24 @@ sStep(0)
   document.querySelectorAll('main > section:not(#overview):not(#about)').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<innerHeight)return;s.classList.add('rv');io.observe(s)})
  }
 })()
+</script><script>
+Object.assign(photosEmbedded,{"fr_poster": "assets/72594270ae2c.webp", "fr0": "assets/97f53e365e2e.webp", "fr1": "assets/79dbe7292436.webp", "fr2": "assets/8d01f2623cff.webp", "fr3": "assets/588ebdbda00b.webp", "fr4": "assets/ae7a0d7623e2.webp", "fr5": "assets/6f91ba411875.webp"})
+function fertApp(){
+ const st=[['play',T('Start','Sugdi')],['clipboard-pen',T('Input soil analysis result','Isulod ang resulta sa pagsusi sa yuta')],['calculator',T('Generate fertilizer recommendation','Paghimo og rekomendasyon sa abono')],['printer',T('Print recommendation','I-print ang rekomendasyon')]]
+ const sh=[["fr0", "Enter the sample details", "Isulod ang detalye sa sampol"], ["fr1", "Choose your crop", "Pilia ang imong tanom"], ["fr2", "Enter the soil test ratings", "Isulod ang resulta sa pagsusi sa yuta"], ["fr3", "Add variety, soil type and season, then submit", "Idugang ang variety, klase sa yuta ug panahon, dayon i-submit"], ["fr4", "Get the recommended rate and fertilizer options", "Makuha ang rekomendadong rate ug kapilian sa abono"], ["fr5", "Follow the timing for each application", "Sunda ang iskedyul sa matag aplikasyon"]]
+ modal('FertRight: '+T('Fertilizer Recommendation App','App sa Rekomendasyon sa Abono'),
+  '<p>'+T('The DA-BSWM Fertilizer Recommendation mobile app helps farmers, extension workers and other stakeholders compute fertilizer needs. Enter your soil test result from RSL-VII and the app gives the right kind, right amount and right timing of fertilizer for your crop.','Ang DA-BSWM Fertilizer Recommendation mobile app motabang sa mga mag-uuma, extension workers ug uban pa sa pagkuwenta sa kinahanglanong abono. Isulod ang resulta sa pagsusi sa yuta gikan sa RSL-VII ug ihatag sa app ang hustong klase, gidaghanon ug panahon sa pag-abono sa imong tanom.')+'</p>'+
+  '<div class="frSteps">'+st.map(([ic,t],i)=>'<div>'+icon(ic)+'<small>'+T('Step','Lakang')+' '+(i+1)+'</small>'+t+'</div>').join('')+'</div>'+
+  '<h3>'+T('How the app works','Unsaon paggamit ang app')+'</h3><div class="frShots">'+sh.map(([k,en,ceb])=>'<figure><img src="'+photosEmbedded[k]+'" alt="'+T(en,ceb)+'" loading="lazy"><figcaption>'+T(en,ceb)+'</figcaption></figure>').join('')+'</div>'+
+  '<h3>'+T('Download the app','I-download ang app')+'</h3><p>'+T('Scan the QR code on the poster with your phone.','I-scan ang QR code sa poster gamit ang imong cellphone.')+'</p>'+
+  '<img class="frPoster" src="'+photosEmbedded.fr_poster+'" alt="'+T('FertRight app poster with download QR code: Boost your yield, practice 3Rs (right kind, right amount, right timing)','Poster sa FertRight app nga adunay QR code')+'">'+
+  '<a class="primary frBtn" href="https://me-qr.com/CNcE71XF" target="_blank" rel="noopener">'+icon('download')+T('Open the download link','Ablihi ang download link')+'</a>'+
+  '<p class="frNote">'+T('Bring your RSL-VII soil test result. The app’s recommendation is only as good as the soil data you enter.','Dad-a ang imong resulta gikan sa RSL-VII. Ang rekomendasyon sa app nagdepende sa datos sa yuta nga imong isulod.')+'</p>')
+ $('dialog').classList.add('wide')
+}
+$('dialog').addEventListener('close',()=>$('dialog').classList.remove('wide'))
+stories[2]=['FertRight App and FertMap System',T('The program also introduced digital tools for fertilizer recommendations and soil fertility mapping. The FertRight app turns your soil test result into a fertilizer plan in four steps.','Nagpaila usab ang programa og digital tools para sa rekomendasyon sa abono ug mapa sa katambok sa yuta. Ang FertRight app maghimo og plano sa pag-abono gikan sa resulta sa pagsusi sa yuta sa upat ka lakang.')+'<br><button type="button" class="outline frBtn" onclick="event.stopPropagation();fertApp()">'+icon('smartphone')+T('See how the app works','Tan-awa kung unsaon paggamit ang app')+'</button>','fr_poster']
+if(document.querySelector('.story button[aria-expanded="true"]')){const o=[...document.querySelectorAll('.story button')].findIndex(b=>b.getAttribute('aria-expanded')==='true');story(o)}
 </script></body><!--
 Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
 
