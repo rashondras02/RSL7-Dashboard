@@ -9,3 +9,10 @@
 ## Publishing files for download
 Open `index.html`, find `var DOWNLOADS=[];` and add one line per file, for example
 `{label:"Soil fertility map 2026 (PDF)", url:"https://example.org/map.pdf", note:"2.4 MB"}`.
+
+## Years, live refresh and map points
+
+- Year list: Supabase table `rsl_years` (year, Google Sheet id). Anyone can read it; only the administrator account can add, change or remove years (Data source → Years, staff sign-in as admin). Each year's sheet must be shared as "Anyone with the link can view".
+- The hub's Pause button stops automatic refresh for that browser tab. "Changes" lists new samples and status changes found since the last refresh (sample codes only, no names).
+- `assets/mapdata.json` `pts`: 952 survey sample points used by the fertility maps when no lab samples are on the map.
+- After editing files in `assets/` by hand, run `python3 -I src/rehash.py`, then rebuild `index.html`. Do not rerun `build_assets.py` on the old single-file app: it would overwrite these edits.

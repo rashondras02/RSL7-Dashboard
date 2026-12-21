@@ -113,7 +113,7 @@ async function enter(a){
 }
 window.openLab=a=>new Promise((ok,fail)=>{
  window.signedUser=a.id
- const app=document.createElement('iframe');app.title='Regional Soils Laboratory VII';app.src='assets/app.html?v=2863b1384b'
+ const app=document.createElement('iframe');app.title='Regional Soils Laboratory VII';app.src='assets/app.html?v=6ab5a0b0ae'
  app.onload=()=>{try{const d=app.contentDocument;if(!d.getElementById('dash')||!d.getElementById('studio'))throw Error();ok()}catch(e){app.remove();gate.hidden=false;fail(e)}}
  app.onerror=()=>{app.remove();gate.hidden=false;fail(Error())}
  document.body.append(app);gate.hidden=true
@@ -171,6 +171,12 @@ function cloudLogin(){
  };
  post('/rest/v1/rpc/rsl_record_login',{}).catch(()=>console.warn('Sign-in history unavailable'));
  if(admin&&account.id==='22e86073-1928-47ca-aa7a-076e520c857d')window.manageRSL=async data=>(await post('/functions/v1/rsl7-accounts',data)).json();
+if(admin&&account.id==='22e86073-1928-47ca-aa7a-076e520c857d')window.saveYears=async(op,y,id)=>{
+ const h={apikey:pub,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'};
+ const r=op==='del'?await fetch(root+'/rest/v1/rsl_years?year=eq.'+(+y),{method:'DELETE',headers:h,signal:AbortSignal.timeout(20000)})
+ :await fetch(root+'/rest/v1/rsl_years?on_conflict=year',{method:'POST',headers:h,body:JSON.stringify({year:+y,sheet_id:String(id),updated_at:new Date().toISOString()}),signal:AbortSignal.timeout(20000)});
+ if(!r.ok)throw Error('Could not save the year list ('+r.status+'). Sign in again and retry.')
+};
 
  if(trust.checked){
  const until=Date.now()+86400000,salt=crypto.getRandomValues(new Uint8Array(16));
