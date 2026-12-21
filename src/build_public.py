@@ -1,3 +1,10 @@
+"""Build the public read-only page from the laboratory shell.
+
+Usage:  python3 -I src/build_public.py assets/app.html index.html
+(run src/build_assets.py first). The public page shares assets/dash.html,
+assets/xlsx.full.min.js and the zip downloads with staff.html, and never
+loads Report Studio.
+"""
 import re, sys
 src, out = sys.argv[1], sys.argv[2]
 h = open(src, encoding="utf-8").read()
@@ -8,6 +15,17 @@ def rep(old, new, count=1):
         raise SystemExit("missing: " + old[:80])
     h = h.replace(old, new, count)
 
+# 0. the shell lives in assets/; this page lives one level up. Drop the
+#    "signed-in only" guard (the public identity below takes its place).
+h = re.sub(r"<script>try\{if\(!\(parent!==window&&parent\.labIdentity\)\)throw 0\}catch\(e\)\{location\.replace\(new URL\('\.\./staff\.html',location\.href\)\)\}</script>", "", h, count=1)
+for a, b in (('<script src="xlsx.full.min.js?', '<script src="assets/xlsx.full.min.js?'),
+             ("dash.src='dash.html?", "dash.src='assets/dash.html?"),
+             ("a.href='Classification.zip?", "a.href='assets/Classification.zip?"),
+             ("a.href='Cebu-Bohol-Barangays.zip?", "a.href='assets/Cebu-Bohol-Barangays.zip?")):
+    rep(a, b)
+if "parent.labIdentity))throw" in h:
+    raise SystemExit("guard still present")
+
 # 1. public identity before anything runs
 init = ("<script>window.RSL_PUBLIC=true;window.labIdentity={id:'public',role:'public',name:'Public',offline:true};"
         "window.signedUser='public';window.endSession=function(){};window.manageRSL=undefined;</script>")
@@ -15,7 +33,9 @@ i = h.find("<head>")
 h = h[:i+6] + init + h[i+6:]
 
 # 2. no Report Studio for the public: small stand-in with the hooks the shell calls
-m = re.search(r"studio\.srcdoc=decode\('[A-Za-z0-9+/=]+'\)", h)
+m = re.search(r"studio\.src='studio\.html\?v=[0-9a-f]+'", h)
+if not m:
+    raise SystemExit("missing: studio.src")
 stub = ("studio.srcdoc='<!doctype html><div id=out></div><div id=accountTools></div><script>"
         "window.makeDB=function(b){var y=\"2026\";try{b.some(function(t){return t.rows.some(function(r){return r.some(function(c){var m=/^@?(20\\\\d\\\\d)-/.exec(String(c));if(m){y=m[1];return true}})})})}catch(e){}return{_:{recv:y+\"-01-01\"}}};"
         "window.showDB=function(){};window.lookupReportSample=function(){return null};<\\/script>'")
