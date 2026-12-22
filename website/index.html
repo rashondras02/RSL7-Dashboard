@@ -480,6 +480,12 @@ dialog .frShots img,dialog img.frPoster{height:auto!important;max-height:none!im
 .frNote{font-size:.85rem;color:#566;background:#fff7e3;border-left:4px solid #ffab24;padding:10px 12px;border-radius:8px;margin-top:10px}
 .frBtn{margin-top:12px}
 @media(max-width:640px){.frSteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style id="a11y">
+#labProfile{display:none!important}
+footer p.updated{color:#fff;opacity:1}
+.frSteps small{color:#7a4f00}
+.svcCard .m{color:#4f5b52}
+.frShots:focus-visible{outline:3px solid #ffab24;outline-offset:3px}
 </style></head>
 <body>
 <a class="skip" href="#services">Skip to laboratory services</a>
@@ -585,7 +591,7 @@ dialog .frShots img,dialog img.frPoster{height:auto!important;max-height:none!im
 <p>Contact the laboratory before you travel to confirm receiving hours and sample requirements.</p>
 <div class="row"><i data-lucide="map-pin"></i>CES Complex, Maguikay, Mandaue City, Cebu</div>
 <a class="row" href="tel:+63322380360"><i data-lucide="phone"></i>(032) 238-0360</a>
-<a class="row" href="mailto:da_rsl5292014@yahoo.com.ph"><i data-lucide="mail"></i>da_rsl5292014@yahoo.com.ph</a>
+<a class="row" href="mailto:soilslabdarfo7@gmail.com"><i data-lucide="mail"></i>soilslabdarfo7@gmail.com</a>
 <a class="textlink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=DA+CES+Complex+Maguikay+Mandaue+City+Cebu"><i data-lucide="map"></i>Open in Google Maps</a>
 </div><div class="mapPanel"><button id="loadMap" class="primary" onclick="this.nextElementSibling.src=this.nextElementSibling.dataset.src;this.nextElementSibling.hidden=false;this.remove()">Load Google Maps (internet required)</button><iframe hidden loading="lazy" title="Map of the DA CES Complex area in Mandaue City" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Department+of+Agriculture+CES+Complex+Maguikay+Mandaue+City+Cebu&amp;z=16&amp;output=embed"></iframe></div></div>
 </section>
@@ -926,7 +932,7 @@ function modal(title,body){
 }
 $('#close').onclick=()=>$('dialog').close()
 $('dialog').onclick=e=>{if(e.target===$('dialog')&&!$('dialog').matches(':hover'))$('dialog').close()}
-function contact(){modal('Contact the Lab','<p>For sample requirements, fees, and turnaround times, contact the Regional Soils Laboratory before your visit.</p><a class="row" href="tel:+63322380360">'+icon('phone')+'(032) 238-0360</a><a class="row" href="mailto:da_rsl5292014@yahoo.com.ph">'+icon('mail')+'da_rsl5292014@yahoo.com.ph</a><div class="row">'+icon('map-pin')+'CES Complex, Maguikay, Mandaue City, Cebu</div><a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=DA+CES+Complex+Maguikay+Mandaue+City+Cebu">Open in Google Maps</a>')}
+function contact(){modal('Contact the Lab','<p>For sample requirements, fees, and turnaround times, contact the Regional Soils Laboratory before your visit.</p><a class="row" href="tel:+63322380360">'+icon('phone')+'(032) 238-0360</a><a class="row" href="mailto:soilslabdarfo7@gmail.com">'+icon('mail')+'soilslabdarfo7@gmail.com</a><div class="row">'+icon('map-pin')+'CES Complex, Maguikay, Mandaue City, Cebu</div><a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=DA+CES+Complex+Maguikay+Mandaue+City+Cebu">Open in Google Maps</a>')}
 document.querySelectorAll('.contact').forEach(b=>b.onclick=contact)
 $('#labProfile').onclick=()=>ceb?modal('Bahin sa RSL-VII','<img src="'+photosEmbedded[14]+'" alt="Laboratoryo"><p>'+$('.hero p').textContent+'</p>'+cta):modal('About the Laboratory','<img src="'+photosEmbedded[14]+'" alt="Staff preparing samples in the laboratory"><p>The Regional Soils Laboratory is part of the Integrated Laboratories Division of the Department of Agriculture, Regional Field Office 7.</p><p>Staff assess soil fertility and recommend balanced fertilizer use to help farmers improve crop yields and income.</p><p>The laboratory aims to meet international standards in soil, fertilizer, water, and plant tissue analysis.</p>'+cta)
 $('input').oninput=cards
@@ -966,8 +972,7 @@ function story(n){
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
 function highlight(){
- let active=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<140).pop()
- if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)active=$('#visit')
+ let active=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<140&&document.querySelector('nav a[href="#'+s.id+'"]')).pop()
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active?.id))
 }
 addEventListener('scroll',highlight)
@@ -1146,7 +1151,7 @@ checks:[
  [0,T('Avoid spots with animal manure, hard weeds or shrubs, and standing crops.','Likayi ang mga dapit nga adunay biya sa hayop, lisod tangtangon nga sagbot o samak, ug tanom nga nagatubo pa.')],
  [0,T('Do not smoke, drink alcohol or spit near the samples.','Ayaw panigarilyo, pag-inom og alkohol o pagluwa duol sa mga sampol.')]
 ],
-depth:[['0–30 cm',T('Vegetables, rice, corn and root crops','Mga utanon, humay, mais ug rootcrops')],['0–60 cm',T('Fruit trees','Mga kahoy nga prutas')]],
+depth:[['0–30 cm',T('Vegetables, rice, corn and root crops','Mga utanon, humay, mais ug rootcrops')],['30–60 cm',T('Deep-rooted crops such as fruit trees','Mga tanom nga lawom og gamot sama sa kahoy nga prutas')]],
 stepsTitle:T('Five steps to a good sample','Lima ka lakang sa husto nga sampol'),
 steps:[
  {name:T('Prepare','Pag-andam'),title:T('1. Prepare your tools and record the location','1. Andama ang kagamitan ug kuhaa ang lokasyon'),
@@ -1158,7 +1163,7 @@ steps:[
   extra:[T('How many points?','Pila ka punto?'),T('Collect 1 composite sample from 10–20 points for every 1–5 hectares. For a field smaller than 1 hectare, at least 5 points is enough (optional). If parts of the field differ in slope, soil or flooding, sample each part separately.','Usa ka composite sample gikan sa 10–20 ka punto sa matag 1–5 ka ektarya. Kung ubos sa 1 ka ektarya ang uma, igo na ang labing menos 5 ka punto (opsyonal). Kung lainlain ang bakilid, yuta o pagbaha sa uma, kuhaa og lahi nga sampol ang matag bahin.')],
   imgs:['map']},
  {name:T('Collect','Pagkuha'),title:T('3. Collect 10–20 subsamples','3. Pagkuha og 10–20 ka subsample'),
-  list:[T('Walk the area in a random zigzag and collect 10–20 subsamples.','Lakaw sa uma sa random nga zigzag ug kuhaa ang 10–20 ka subsample.'),T('Clear the surface of stones, leaf litter, plastic and roots.','Limpyohi ang ibabaw: tangtanga ang bato, dahon, plastik ug gamot.'),T('Soil auger: push it down while turning clockwise. When turning becomes slower and easier, the auger is full. Pull it up slowly and repeat until you reach the right depth.','Soil auger: ipasulod ug ilibot paubos (pa-clockwise). Kung molugway ug mogaan ang paglibot, puno na kini. Hinay-hinay nga kuhaa pataas ug balika hangtod makab-ot ang giladmon.'),T('Shovel: dig a V-shaped hole about 30 cm deep. From the exposed face, cut a slice 2.5 cm thick and 10 cm wide.','Pala: kaloti ang yuta og “V-cut” nga lungag nga mga 30 cm ang giladmon. Gikan sa nadayag nga nawong, kuhaa ang 2.5 cm ang gibag-on ug 10 cm ang gilapdon.'),T('Put every subsample in one clean pail and mix well.','Ibutang ang tanang subsample sa usa ka limpyo nga balde ug haluha pag-ayo.')],
+  list:[T('Walk the area in a random zigzag and collect 10–20 subsamples.','Lakaw sa uma sa random nga zigzag ug kuhaa ang 10–20 ka subsample.'),T('Clear the surface of stones, leaf litter, plastic and roots.','Limpyohi ang ibabaw: tangtanga ang bato, dahon, plastik ug gamot.'),T('Soil auger: push it down while turning clockwise. When turning becomes slower and easier, the auger is full. Pull it up slowly and repeat until you reach the right depth.','Soil auger: ipasulod ug ilibot paubos (pa-clockwise). Kung molugway ug mogaan ang paglibot, puno na kini. Hinay-hinay nga kuhaa pataas ug balika hangtod makab-ot ang giladmon.'),T('Shovel: dig a V-shaped hole about 30 cm deep. From the exposed face, cut a slice about 2 cm thick and 10 cm wide.','Pala: kaloti ang yuta og “V-cut” nga lungag nga mga 30 cm ang giladmon. Gikan sa nadayag nga nawong, kuhaa ang mga 2 cm ang gibag-on ug 10 cm ang gilapdon.'),T('Put every subsample in one clean pail and mix well.','Ibutang ang tanang subsample sa usa ka limpyo nga balde ug haluha pag-ayo.')],
   imgs:['random','auger']},
  {name:T('Quarter','Pag-quarter'),title:T('4. Quarter the sample down to 1 kg','4. I-quarter ang sampol hangtod 1 kilo'),
   list:[T('Pour the composite sample onto a sack, break the clods and mix thoroughly.','Ibubo ang composite sample sa sako, bungkaga ang mga tipak ug sagula pag-ayo.'),T('Spread it flat and divide it into four parts.','Patagon ug bahina sa upat ka bahin.'),T('Keep two opposite quarters and discard the rest. Repeat until 500 g to 1 kg remains.','Kuhaa lang ang duha ka magkaatbang nga bahin. Balika hangtod mga 500 g hangtod 1 kilo na lang ang nabilin.'),T('Place it in a clean, labeled bag and seal it with a rubber band.','Ibutang sa limpyo nga bag nga may label ug higti og rubber band.')],
@@ -1250,7 +1255,7 @@ function fertApp(){
  modal('FertRight: '+T('Fertilizer Recommendation App','App sa Rekomendasyon sa Abono'),
   '<p>'+T('The DA-BSWM Fertilizer Recommendation mobile app helps farmers, extension workers and other stakeholders compute fertilizer needs. Enter your soil test result from RSL-VII and the app gives the right kind, right amount and right timing of fertilizer for your crop.','Ang DA-BSWM Fertilizer Recommendation mobile app motabang sa mga mag-uuma, extension workers ug uban pa sa pagkuwenta sa kinahanglanong abono. Isulod ang resulta sa pagsusi sa yuta gikan sa RSL-VII ug ihatag sa app ang hustong klase, gidaghanon ug panahon sa pag-abono sa imong tanom.')+'</p>'+
   '<div class="frSteps">'+st.map(([ic,t],i)=>'<div>'+icon(ic)+'<small>'+T('Step','Lakang')+' '+(i+1)+'</small>'+t+'</div>').join('')+'</div>'+
-  '<h3>'+T('How the app works','Unsaon paggamit ang app')+'</h3><div class="frShots">'+sh.map(([k,en,ceb])=>'<figure><img src="'+photosEmbedded[k]+'" alt="'+T(en,ceb)+'" loading="lazy"><figcaption>'+T(en,ceb)+'</figcaption></figure>').join('')+'</div>'+
+  '<h3>'+T('How the app works','Unsaon paggamit ang app')+'</h3><div class="frShots" tabindex="0" role="region" aria-label="'+T('App screenshots','Mga hulagway sa app')+'">'+sh.map(([k,en,ceb])=>'<figure><img src="'+photosEmbedded[k]+'" alt="'+T(en,ceb)+'" loading="lazy"><figcaption>'+T(en,ceb)+'</figcaption></figure>').join('')+'</div>'+
   '<h3>'+T('Download the app','I-download ang app')+'</h3><p>'+T('Scan the QR code on the poster with your phone.','I-scan ang QR code sa poster gamit ang imong cellphone.')+'</p>'+
   '<img class="frPoster" src="'+photosEmbedded.fr_poster+'" alt="'+T('FertRight app poster with download QR code: Boost your yield, practice 3Rs (right kind, right amount, right timing)','Poster sa FertRight app nga adunay QR code')+'">'+
   '<a class="primary frBtn" href="https://me-qr.com/CNcE71XF" target="_blank" rel="noopener">'+icon('download')+T('Open the download link','Ablihi ang download link')+'</a>'+
@@ -1260,6 +1265,20 @@ function fertApp(){
 $('dialog').addEventListener('close',()=>$('dialog').classList.remove('wide'))
 stories[2]=['FertRight App and FertMap System',T('The program also introduced digital tools for fertilizer recommendations and soil fertility mapping. The FertRight app turns your soil test result into a fertilizer plan in four steps.','Nagpaila usab ang programa og digital tools para sa rekomendasyon sa abono ug mapa sa katambok sa yuta. Ang FertRight app maghimo og plano sa pag-abono gikan sa resulta sa pagsusi sa yuta sa upat ka lakang.')+'<br><button type="button" class="outline frBtn" onclick="event.stopPropagation();fertApp()">'+icon('smartphone')+T('See how the app works','Tan-awa kung unsaon paggamit ang app')+'</button>','fr_poster']
 if(document.querySelector('.story button[aria-expanded="true"]')){const o=[...document.querySelectorAll('.story button')].findIndex(b=>b.getAttribute('aria-expanded')==='true');story(o)}
+</script><script>
+(function(){
+ const d=$('#svcDetail')
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||d.hidden||$('dialog').open)return
+  const f=[...d.querySelectorAll('button,input,a[href]')].filter(x=>x.offsetParent!==null&&!x.disabled)
+  if(!f.length)return
+  const a=document.activeElement,first=f[0],last=f[f.length-1]
+  if(!d.contains(a)){e.preventDefault();(e.shiftKey?last:first).focus()}
+  else if(e.shiftKey&&a===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}
+ })
+ ;['#smaller','#larger','#menu'].forEach(q=>{const b=$(q),t=b.textContent.trim();b.setAttribute('aria-label',t+' – '+b.getAttribute('aria-label'))})
+})()
 </script></body><!--
 Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
 
