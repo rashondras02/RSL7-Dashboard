@@ -45,7 +45,7 @@ h = h[:m.start()] + stub + h[m.end():]
 
 # 3. header: Sign in instead of Sign out
 rep('<button id="leave" onclick="DW().logOff()">Sign out</button>',
-    '<a id="leave" class="signin" href="staff.html">Sign in</a>')
+    '<a id="site" class="signin" href="website/"><span>RSL-VII </span>website</a><a id="leave" class="signin" href="staff.html">Sign in</a>')
 
 # 4. help dialog wording for the public
 h = re.sub(r'<dialog id=info>.*?</dialog>',
@@ -60,6 +60,8 @@ pub = r"""
 nav[aria-label="Laboratory pages"],#settings,#studio{display:none!important}
 a.signin{display:inline-flex;align-items:center;text-decoration:none;font:bold 13px Arial,sans-serif;color:#fff;border:1px solid #ffffff99;border-radius:9px;padding:8px 14px}
 a.signin:hover{background:#ffffff22}
+#site{white-space:nowrap}
+@media(max-width:700px){#site{font-size:12px;padding:8px;min-height:40px;margin-right:-4px;text-transform:capitalize}#site span{display:none}:root header.hero:has(#site) h1{white-space:normal;overflow:visible;line-height:1.15}}
 </style>
 <script>
 (function(){
